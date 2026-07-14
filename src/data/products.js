@@ -1,13 +1,5 @@
 export const products = [
   {
-    id: 1,
-    name: "Havan Samagri Kit",
-    desc: "Complete havan kit with all essential items including camphor, kumkum, akshat, dried herbs, and more.",
-    price: 351,
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80",
-    category: "havan"
-  },
-  {
     id: 2,
     name: "Mirchi Havan Kit",
     desc: "Special mirchi havan kit prepared as per tantric traditions for shatru nash.",

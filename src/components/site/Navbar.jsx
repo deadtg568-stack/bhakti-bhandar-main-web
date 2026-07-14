@@ -41,7 +41,7 @@ export default function Navbar() {
                 Bhakti Bhandar
               </span>
               <span className="block text-[10px] tracking-[2px] text-text-secondary uppercase font-body">
-                Hawan Samagri & Services
+                Puja & Temple Services
               </span>
             </div>
           </Link>

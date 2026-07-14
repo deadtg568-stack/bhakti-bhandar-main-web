@@ -91,7 +91,7 @@ function EmptyCart() {
         Your cart is empty
       </h3>
       <p className="text-text-secondary text-sm font-body text-center max-w-xs">
-        Add items from our Hawan Samagri collection to get started.
+        Add items from our Puja Essentials collection to get started.
       </p>
       <span className="mt-6 text-4xl text-gold/30">ॐ</span>
     </div>

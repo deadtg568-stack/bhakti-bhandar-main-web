@@ -4,7 +4,7 @@ import SiteScaffold from '../components/site/SiteScaffold'
 import { siteContent } from '../data/content'
 
 const steps = [
-  { icon: ShoppingCart, title: "Choose Products", desc: "Browse our collection of hawan samagri, puja items, and spiritual products." },
+  { icon: ShoppingCart, title: "Choose Products", desc: "Browse our collection of puja items and spiritual products." },
   { icon: Package, title: "Place Order", desc: "Send us your order list on WhatsApp with your delivery details." },
   { icon: Truck, title: "Doorstep Delivery", desc: "We pack and ship your order within 24 hours anywhere in India." }
 ]
@@ -29,7 +29,7 @@ export default function OnlinePurchasePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-text-primary mb-4">How to Order</h2>
-            <p className="text-text-secondary font-body max-w-2xl mx-auto">Simple 3-step process to get authentic hawan samagri delivered to your doorstep.</p>
+            <p className="text-text-secondary font-body max-w-2xl mx-auto">Simple 3-step process to get authentic puja items delivered to your doorstep.</p>
             <div className="w-16 h-[2px] bg-gold/40 mx-auto mt-4" />
           </motion.div>
 

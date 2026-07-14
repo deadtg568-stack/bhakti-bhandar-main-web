@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { Calendar, BookOpen } from 'lucide-react'
+import { BookOpen, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 }
+    transition: { staggerChildren: 0.15, delayChildren: 0.2 }
   }
 }
 
@@ -22,22 +22,54 @@ const CheckCircleIcon = ({ className }) => (
   </svg>
 )
 
+const features = [
+  { label: 'Authentic Temple Rituals' },
+  { label: 'Live Darshan Streaming' },
+  { label: 'Learn Vedic Chants' },
+  { label: 'Divine Blessings & Prosperity' },
+]
+
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-ink">
-      {/* Background Gradient */}
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-ink py-28 sm:py-32">
+      {/* Background Gradient (base tone) */}
       <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink to-ink-secondary" />
 
+      {/* Full-Screen Centered Background Image with slow zoom (Ken Burns effect) */}
+      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <motion.img
+          src="/temple_shrine.png"
+          alt="Maa Baglamukhi Temple Shrine"
+          className="w-full h-full object-cover object-center"
+          initial={{ scale: 1 }}
+          animate={{ scale: 1.1 }}
+          transition={{ duration: 22, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+        />
+
+        {/* Dark gradient overlay for text legibility (all breakpoints) */}
+        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/30 to-ink/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/25" />
+
+        {/* Soft radial vignette to focus attention on the center */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center, rgba(10,5,5,0.05) 0%, rgba(10,5,5,0.55) 100%)',
+          }}
+        />
+      </div>
+
       {/* Ambient Orbs */}
-      <div className="absolute inset-0" style={{
+      <div className="absolute inset-0 z-[1]" style={{
         backgroundImage: `
-          radial-gradient(ellipse at 75% 40%, rgba(245,158,11,0.1) 0%, transparent 50%),
+          radial-gradient(ellipse at 75% 40%, rgba(245,158,11,0.08) 0%, transparent 50%),
           radial-gradient(ellipse at 25% 60%, rgba(245,158,11,0.05) 0%, transparent 40%)
         `,
       }} />
 
       {/* Decorative Grid Pattern */}
-      <div className="absolute inset-0 opacity-[0.06]" style={{
+      <div className="absolute inset-0 z-[1] opacity-[0.05]" style={{
         backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F59E0B' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
       }} />
 
@@ -45,7 +77,7 @@ export default function HeroSection() {
       {[...Array(10)].map((_, i) => (
         <motion.div
           key={`bokeh-${i}`}
-          className="absolute rounded-full"
+          className="absolute rounded-full z-[1]"
           style={{
             width: `${4 + Math.random() * 8}px`,
             height: `${4 + Math.random() * 8}px`,
@@ -72,7 +104,7 @@ export default function HeroSection() {
       {[...Array(4)].map((_, i) => (
         <motion.div
           key={`glow-${i}`}
-          className="absolute w-40 h-40 rounded-full bg-gold/5 blur-[90px]"
+          className="absolute w-40 h-40 rounded-full bg-gold/5 blur-[90px] z-[1]"
           style={{
             left: `${40 + Math.random() * 50}%`,
             top: `${10 + Math.random() * 80}%`,
@@ -90,118 +122,94 @@ export default function HeroSection() {
         />
       ))}
 
-      {/* Full-Height Background Image (aligned right on desktop) */}
-      <div className="absolute top-0 right-0 w-full lg:w-[52%] xl:w-[56%] h-full z-0 overflow-hidden pointer-events-none">
-        <img
-          src="/temple_shrine.png"
-          alt="Maa Baglamukhi Temple Shrine"
-          className="w-full h-full object-cover object-center opacity-90"
-        />
-        {/* Mobile dark cover-up overlay */}
-        <div className="absolute inset-0 bg-ink/80 lg:hidden z-10" />
-
-        {/* Desktop left-to-right gradient cover-up overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/65 to-transparent hidden lg:block z-10" />
-
-        {/* Top & Bottom gradients to blend edges */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/20 via-transparent to-transparent z-10" />
-      </div>
-
+      {/* Centered Hero Content */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen py-24">
-          {/* Left Column - Content */}
-          <div className="max-w-xl text-left">
-            {/* Tagline */}
-            <motion.div
-              variants={itemVariants}
-              className="text-gold font-devanagari text-base sm:text-lg tracking-wider mb-2 text-left"
-            >
-              ॥ जय माँ बगलामुखी ॥
-            </motion.div>
+        {/* Small Badge */}
+        <motion.div
+          variants={itemVariants}
+          className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-gold/30 bg-ink/40 backdrop-blur-sm text-gold-light text-xs sm:text-sm font-body tracking-[2px] uppercase shadow-[0_0_20px_rgba(245,158,11,0.08)]"
+        >
+          <span>🕉️</span> Maa Baglamukhi Temple Shrine
+        </motion.div>
 
-            {/* Title */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-devanagari font-bold text-text-primary leading-[1.15] mb-2 text-left"
+        {/* Mantra Heading */}
+        <motion.div
+          variants={itemVariants}
+          className="text-gold font-devanagari text-lg sm:text-xl md:text-2xl tracking-wider mb-4"
+        >
+          ॥ जय माँ बगलामुखी ॥
+        </motion.div>
+
+        {/* Large Title */}
+        <motion.h1
+          variants={itemVariants}
+          className="text-[clamp(2.5rem,7vw,4.5rem)] font-devanagari font-bold leading-[1.15] mb-6"
+        >
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-light to-gold">
+            श्री माँ बगलामुखी पूजा
+          </span>
+        </motion.h1>
+
+        {/* Divider */}
+        <motion.div
+          variants={itemVariants}
+          className="flex items-center gap-3 mb-6 justify-center"
+        >
+          <div className="h-[1px] w-12 bg-gold/40" />
+          <Sparkles size={16} className="text-gold" />
+          <div className="h-[1px] w-12 bg-gold/40" />
+        </motion.div>
+
+        {/* Description */}
+        <motion.p
+          variants={itemVariants}
+          className="text-text-secondary text-base sm:text-lg font-body leading-relaxed mb-10 max-w-[700px] mx-auto"
+        >
+          Experience divine blessings through sacred rituals and spiritual offerings.
+        </motion.p>
+
+        {/* Buttons */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+        >
+          <Link to="/about" className="w-full sm:w-auto">
+            <motion.span
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+              className="flex items-center justify-center gap-2.5 border-2 border-white/40 text-text-primary px-8 py-4 rounded-full font-heading text-base backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/70"
             >
-              श्री माँ <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-light to-gold">
-                बगलामुखी पूजा
+              <BookOpen size={18} />
+              Read More
+            </motion.span>
+          </Link>
+        </motion.div>
+
+        {/* Features Row */}
+        <motion.div
+          variants={itemVariants}
+          className="w-full flex flex-wrap justify-center items-center gap-x-10 gap-y-5"
+        >
+          {features.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex items-center gap-3 px-1 md:border-r md:last:border-r-0 md:border-gold/15 md:pr-10 md:last:pr-0"
+            >
+              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gold/10 border border-gold/25 shrink-0">
+                <CheckCircleIcon className="w-4 h-4 text-gold-light" />
+              </div>
+              <span className="text-text-secondary font-body text-sm sm:text-base whitespace-nowrap">
+                {item.label}
               </span>
-            </motion.h1>
-
-            {/* Divider */}
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-3 my-4 justify-start"
-            >
-              <div className="h-[1px] w-12 bg-gold/40" />
-              <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-              <div className="h-[1px] w-12 bg-gold/40" />
-            </motion.div>
-
-            {/* Description */}
-            <motion.p
-              variants={itemVariants}
-              className="text-text-secondary text-base sm:text-lg font-body leading-relaxed mb-8 text-left max-w-md"
-            >
-              Experience divine blessings through sacred rituals and spiritual offerings.
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 justify-start mb-10"
-            >
-              <Link
-                to="/book-puja"
-                className="group relative flex items-center justify-center gap-2.5 bg-gold text-ink px-7 py-3.5 rounded-full font-heading font-semibold text-base overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_rgba(245,158,11,0.35)]"
-              >
-                <Calendar size={18} />
-                Book Puja
-              </Link>
-              <Link
-                to="/about"
-                className="flex items-center justify-center gap-2.5 border border-gold/30 text-gold-light px-7 py-3.5 rounded-full font-heading text-base hover:bg-gold/5 hover:border-gold/50 transition-all duration-300"
-              >
-                <BookOpen size={18} className="text-gold-light" />
-                Read More About Maa Baglamukhi
-              </Link>
-            </motion.div>
-
-            {/* Features/Attributes Grid */}
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-            >
-              {[
-                { label: 'Authentic Temple Rituals' },
-                { label: 'Live Darshan Streaming' },
-                { label: 'Learn Vedic Chants' },
-                { label: 'Divine Blessings & Prosperity' },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-3 px-4 py-3 rounded-xl border border-gold/15 bg-ink/40 backdrop-blur-sm hover:border-gold/30 hover:bg-white/[0.02] transition-all duration-300 text-left"
-                >
-                  <CheckCircleIcon className="w-5 h-5 text-gold-light shrink-0" />
-                  <span className="text-text-secondary font-body text-sm leading-tight">
-                    {item.label}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Right Column - Spacer for desktop (image is absolute background on right) */}
-          <div className="hidden lg:block h-20" />
-        </div>
+            </div>
+          ))}
+        </motion.div>
       </motion.div>
 
       {/* Scroll indicator */}

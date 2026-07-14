@@ -4,7 +4,6 @@ import SiteScaffold from '../components/site/SiteScaffold'
 import HeroSection from '../components/site/HeroSection'
 import DailyMantraSection from '../components/site/DailyMantraSection'
 import SacredHavanSection from '../components/site/SacredHavanSection'
-import ServicesSection from '../components/site/ServicesSection'
 import TempleInfoSection from '../components/site/TempleInfoSection'
 import FestivalsSection from '../components/site/FestivalsSection'
 import GallerySection from '../components/site/GallerySection'
@@ -23,7 +22,6 @@ const sections = [
   { id: 'hero', Component: HeroSection },
   { id: 'mantra', Component: DailyMantraSection },
   { id: 'havan', Component: SacredHavanSection },
-  { id: 'services', Component: ServicesSection },
   { id: 'temple', Component: TempleInfoSection },
   { id: 'festivals', Component: FestivalsSection },
   { id: 'gallery', Component: GallerySection },

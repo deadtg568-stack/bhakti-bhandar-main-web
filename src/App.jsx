@@ -11,7 +11,6 @@ const FestivalsPage = React.lazy(() => import('./pages/FestivalsPage'))
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'))
 const DonatePage = React.lazy(() => import('./pages/DonatePage'))
 const ContactPage = React.lazy(() => import('./pages/ContactPage'))
-const HawanSamagriPage = React.lazy(() => import('./pages/HawanSamagriPage'))
 const OnlinePurchasePage = React.lazy(() => import('./pages/OnlinePurchasePage'))
 const PrintingPage = React.lazy(() => import('./pages/PrintingPage'))
 
@@ -77,11 +76,6 @@ export default function App() {
             <Route path="/contact" element={
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.4 } }} exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}>
                 <ContactPage />
-              </motion.div>
-            } />
-            <Route path="/hawan-samagri" element={
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.4 } }} exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}>
-                <HawanSamagriPage />
               </motion.div>
             } />
             <Route path="/online-purchase" element={

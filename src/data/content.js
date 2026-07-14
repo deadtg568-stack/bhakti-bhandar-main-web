@@ -21,7 +21,6 @@ export const siteContent = {
   },
   navLinks: [
     { label: "Home", path: "/" },
-    { label: "Hawan Samagri", path: "/hawan-samagri" },
     { label: "Online Purchase", path: "/online-purchase" },
     { label: "Printing", path: "/printing" },
     { label: "Contact", path: "/contact" }
@@ -57,6 +56,7 @@ export const siteContent = {
     "Shatru Nashak Puja"
   ],
   galleryImages: [
+    { src: "/maa_baglamukhi_darshan.png", category: "Darshan", caption: "Maa Baglamukhi Divine Darshan" },
     { src: "https://images.unsplash.com/photo-1698153210197-5a1027c6c5e8?w=600&q=80", category: "Temple", caption: "Temple Architecture" },
     { src: "https://images.unsplash.com/photo-1597122582304-97edf3b0ff69?w=600&q=80", category: "Pooja", caption: "Evening Aarti" },
     { src: "https://images.unsplash.com/photo-1774020039814-c5bdab09e1cf?w=600&q=80", category: "Pooja", caption: "Sacred Rituals" },
