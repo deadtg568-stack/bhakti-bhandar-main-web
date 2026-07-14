@@ -129,14 +129,6 @@ export default function HeroSection() {
         animate="visible"
         className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center"
       >
-        {/* Small Badge */}
-        <motion.div
-          variants={itemVariants}
-          className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-gold/30 bg-ink/40 backdrop-blur-sm text-gold-light text-xs sm:text-sm font-body tracking-[2px] uppercase shadow-[0_0_20px_rgba(245,158,11,0.08)]"
-        >
-          <span>🕉️</span> Maa Baglamukhi Temple Shrine
-        </motion.div>
-
         {/* Mantra Heading */}
         <motion.div
           variants={itemVariants}
